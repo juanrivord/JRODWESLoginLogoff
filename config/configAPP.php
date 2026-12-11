@@ -7,14 +7,20 @@
  * Las rutas son relativas a indexLoginLogoff.php, porque todo se ejecuta desde él.
  */
 
+// Zona horaria de la aplicacion: si no es la de Madrid, la establecemos
+if (date_default_timezone_get()!="Europe/Madrid") date_default_timezone_set("Europe/Madrid");
+
 // Controladores de la aplicación: el controlador principal carga el de la página en curso
 $aControladores = [
-    'inicioPublico' => 'controller/cInicioPublico.php'
+    'inicioPublico' => 'controller/cInicioPublico.php',
+    'login' => 'controller/cLogin.php'
 ];
 
 // Vistas de la aplicación: el layout es común y dentro carga la vista de la página en curso
 $aVistas = [
     'layout' => 'view/Layout.php',
-    'inicioPublico' => 'view/vInicioPublico.php'
+    'inicioPublico' => 'view/vInicioPublico.php',
+    'login' => 'view/vLogin.php'
 ];
+
 ?>

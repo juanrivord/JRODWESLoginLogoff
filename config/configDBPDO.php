@@ -11,8 +11,7 @@
  * @version Última revisión: 09/12/2026
  */
 
-// Zona horaria de la aplicacion: si no es la de Madrid, la establecemos
-if (date_default_timezone_get()!="Europe/Madrid") date_default_timezone_set("Europe/Madrid");
+
 // ------------------------------------------------------------------
 // CONSTANTES DE CONEXION
 // HOST     -> DSN de PDO (servidor y nombre de la base de datos)

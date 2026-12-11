@@ -31,14 +31,15 @@ $idioma = $_COOKIE['idioma']; // Idioma actual guardado en la cookie, se usa par
 
 // Comprueba si el boton iniciar sesion fue pulsado
 if (isset($_REQUEST['btnLogin'])) {
-    header("Location: ./codigoPHP/login.php");
+    $_SESSION['paginaEnCurso'] = 'login';
+    header('Location: ' . $_SERVER['PHP_SELF']); // recargamos para que el index cargue el controlador del login
     exit;
 }
 
 // Comprueba si el boton registrarse fue pulsado
 if (isset($_REQUEST['btnSignIn'])) {
-    header("Location: ./codigoPHP/registro.php");
-    exit;
+    // header("Location: ./codigoPHP/registro.php");
+    // exit;
 }
 
 

@@ -5,8 +5,8 @@
  * Controlador principal de la aplicacion
  *
  * @author Juan Rivera Ordóñez
- * @since 09/12/2026
- * @version Última revisión: 09/12/2026
+ * @since 11/12/2026
+ * @version Última revisión: 11/12/2026
  */
 
 // Configuración de la aplicación: Controladores y vistas
@@ -15,7 +15,7 @@ require_once 'config/configAPP.php';
 session_start();
 
 // La primera vez se empieza en el inicio público
-if (!isset($_SESSION['paginaEnCurso']) || !isset($aControladores[$_SESSION['paginaEnCurso']])) {
+if (!isset($_SESSION['paginaEnCurso'])) {
     $_SESSION['paginaEnCurso'] = 'inicioPublico';
 }
 
