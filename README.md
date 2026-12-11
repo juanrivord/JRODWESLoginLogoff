@@ -67,12 +67,6 @@ Todas las peticiones pasan por `indexLoginLogoff.php`. La página que se muestra
 
 Para cambiar de página, el controlador modifica la página en curso y recarga el index:
 
-```php
-$_SESSION['paginaEnCurso'] = 'login';
-header('Location: ' . $_SERVER['PHP_SELF']);
-exit;
-```
-
 ### Capas
 
 | Capa | Carpeta | Qué hace |
@@ -81,13 +75,6 @@ exit;
 | Vista | `view/` | Muestra el HTML con los datos que prepara el controlador |
 | Modelo | `model/` | Pendiente: tendrá las clases y el acceso a la base de datos |
 
-### Login
-
-1. Se validan el usuario y la contraseña con la librería de `core/`.
-2. Se busca el usuario con una consulta preparada. La contraseña se guarda como SHA-256 de usuario + contraseña.
-3. Si existe, se actualizan su número de conexiones y su última conexión, se guardan sus datos en la sesión y se pasa al inicio privado.
-4. Si no existe, se vuelve a mostrar el formulario con un mensaje de error.
-
 ### Base de datos
 
 | Tabla | Contenido |
@@ -95,28 +82,9 @@ exit;
 | `T01_Usuario` | Usuarios, perfil (`usuario` o `administrador`) y datos de conexión |
 | `T02_Departamento` | Departamentos (aún no se usa en la aplicación) |
 
-### Añadir una página nueva
-
-1. Crear el controlador `controller/cNombre.php` y la vista `view/vNombre.php`.
-2. Añadir las dos rutas en `config/configAPP.php`, con la misma clave en `$aControladores` y `$aVistas`.
-3. En el controlador, definir `$idioma` (lo usa el layout) y terminar con `require_once $aVistas['layout'];`.
-4. Para ir a ella, poner esa clave en `$_SESSION['paginaEnCurso']` y recargar.
-
-### Nombres
+### Nombres de variables y archivos
 
 - `c` para los controladores y `v` para las vistas: `cLogin.php`, `vLogin.php`
 - `$a` para los arrays: `$aError`, `$aVistas`
 - `btn` para los botones de navegación: `btnLogin`, `btnCerrarSesion`
 - `T01_`, `T02_` para las tablas y sus columnas
-
-## Puesta en marcha
-
-1. Copiar el proyecto en el servidor web.
-2. Crear la base de datos con los scripts de `scriptDB/`:
-   - **Desarrollo:** `CreaDBJRODWESLoginLogoff.sql` y después `CargaInicialDBJRODWESLoginLogoff.sql`.
-   - **Explotación:** `CreaDBJRODWESLoginLogoffExplotacion.sql`, que crea las tablas y carga los datos en una base de datos que ya existe.
-3. En `config/configDBPDO.php`, dejar sin comentar solo el bloque de conexión del entorno que se use.
-4. Ajustar las rutas de las páginas de error en `.htaccess` si el proyecto no está en la raíz del servidor.
-5. Abrir `indexLoginLogoff.php` en el navegador.
-
-Para empezar de cero, `BorraDBJRODWESLoginLogoff.sql` elimina la base de datos y su usuario.
