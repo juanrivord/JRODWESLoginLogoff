@@ -114,7 +114,8 @@ if ($entradaOK) {
 
             // Cerramos conexion y redirigimos al area privada
             unset($miDB);
-            header("Location: ./inicioPrivado.php");
+            $_SESSION['paginaEnCurso'] = 'inicioPrivado';
+            header('Location: ' . $_SERVER['PHP_SELF']);
             exit;
         }
     } catch (PDOException $miExceptionPDO) {

@@ -13,14 +13,16 @@ if (date_default_timezone_get()!="Europe/Madrid") date_default_timezone_set("Eur
 // Controladores de la aplicación: el controlador principal carga el de la página en curso
 $aControladores = [
     'inicioPublico' => 'controller/cInicioPublico.php',
-    'login' => 'controller/cLogin.php'
+    'login' => 'controller/cLogin.php',
+    'inicioPrivado' => 'controller/cInicioPrivado.php'
 ];
 
 // Vistas de la aplicación: el layout es común y dentro carga la vista de la página en curso
 $aVistas = [
     'layout' => 'view/Layout.php',
     'inicioPublico' => 'view/vInicioPublico.php',
-    'login' => 'view/vLogin.php'
+    'login' => 'view/vLogin.php',
+    'inicioPrivado' => 'view/vInicioPrivado.php'
 ];
 
 ?>
