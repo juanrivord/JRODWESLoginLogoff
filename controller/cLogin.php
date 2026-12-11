@@ -10,6 +10,8 @@
  * @since 11/12/2026
  * @version Última revisión: 11/12/2026
  */
+require_once 'config/configDBPDO.php'; // Constantes de conexion a la base de datos (HOST, USER, PASSWORD)
+require_once 'core/231018libreriaValidacion.php'; // Libreria de validacion de formularios
 
 // Si el usuario ya ha iniciado la sesion, lo redireccionamos al accesso privado
 if (isset($_SESSION['usuarioJRODWESLoginLogoffTema5'])) {
@@ -24,8 +26,7 @@ if (isset($_REQUEST['cancelar'])) {
     header('Location: ' . $_SERVER['PHP_SELF']);
     exit;
 }
-require_once 'config/configDBPDO.php'; // Constantes de conexion a la base de datos (HOST, USER, PASSWORD)
-require_once 'core/231018libreriaValidacion.php'; // Libreria de validacion de formularios
+
 
 //Inicializacion de variables
 $idioma = $_COOKIE['idioma'] ?? 'es/ES'; // Idioma actual, lo usa el layout para marcar la bandera activa
