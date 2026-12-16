@@ -2,6 +2,7 @@
 /**
  * @author Juan Rivera Ordóñez
  * @since 11/12/2026
+ * @version Última revisión: 16/12/2026
  * Configuración de la aplicación LoginLogoff.
  * Relaciona el nombre de cada página con su controlador y con su vista.
  * Las rutas son relativas a indexLoginLogoff.php, porque todo se ejecuta desde él.
@@ -15,7 +16,12 @@ $aControladores = [
     'inicioPublico' => 'controller/cInicioPublico.php',
     'login' => 'controller/cLogin.php',
     'inicioPrivado' => 'controller/cInicioPrivado.php',
-    'detalle' => 'controller/cDetalle.php'
+    'detalle' => 'controller/cDetalle.php',
+    'miCuenta' => 'controller/cMiCuenta.php',
+    'registro' => 'controller/cRegistro.php',
+    'borrarCuenta' => 'controller/cBorrarCuenta.php',
+    'cambiarPassword' => 'controller/cCambiarPassword.php',
+    'wip' => 'controller/cWIP.php'
 ];
 
 // Vistas de la aplicación: el layout es común y dentro carga la vista de la página en curso
@@ -24,7 +30,12 @@ $aVistas = [
     'inicioPublico' => 'view/vInicioPublico.php',
     'login' => 'view/vLogin.php',
     'inicioPrivado' => 'view/vInicioPrivado.php',
-    'detalle' => 'view/vDetalle.php'
+    'detalle' => 'view/vDetalle.php',
+    'miCuenta' => 'view/vMiCuenta.php',
+    'registro' => 'view/vRegistro.php',
+    'borrarCuenta' => 'view/vBorrarCuenta.php',
+    'cambiarPassword' => 'view/vCambiarPassword.php',
+    'wip' => 'view/vWIP.php'
 ];
 
 ?>
