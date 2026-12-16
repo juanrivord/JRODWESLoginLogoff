@@ -16,12 +16,16 @@
 
             <?php // $nombre es la clave y $contenido su valor ?>
             <?php foreach ($arraySuperglobal as $nombre => $contenido) { ?>
-                <tr>
-                    <td style="width: 20%;"><strong><?php echo htmlspecialchars($nombre) ?></strong></td>
+                <tr> 
+                    <td style="width: 20%;"><strong><?php echo htmlspecialchars($nombre) // Esto hace que si crea un HTML, no rompa el flujo del HTML actual
+                    ?></strong></td>
                     <?php if (is_array($contenido)) { ?>
-                        <td><pre><?php echo htmlspecialchars(print_r($contenido, true)) ?></pre></td>
+                        <td><pre><?php echo htmlspecialchars(print_r($contenido, true)) // Si es un array imprimimos el contenido con print_r
+                        
+                        ?></pre></td>
                     <?php } else { ?>
-                        <td><?php echo htmlspecialchars((string)$contenido) ?></td>
+                        <td><?php echo htmlspecialchars((string)$contenido) // Si solo es texto, se hace un casting a string para poder pasarlo por el HTML
+                        ?></td>
                     <?php } ?>
                 </tr>
             <?php } ?>
