@@ -1,21 +1,21 @@
 <?php
 /**
- * Proyecto Login Logoff Tema 5 - Inicio privado.
+ * Proyecto Login Logoff - Inicio privado.
  *
  * Pagina principal del area privada. Saluda al usuario en el idioma guardado en la cookie
  * y da acceso a detalle, departamentos, editar perfil y cerrar sesion.
  *
  * @author Juan Rivera Ordóñez
- * @since 12/11/2026
- * @version Última revisión: 03/12/2026
+ * @since 11/12/2026
+ * @version Última revisión: 16/12/2026
  */
 
 // Si el usuario no ha iniciado la sesion, lo echamos al login
-if (!isset($_SESSION['usuarioJRODWESLoginLogoffTema5'])) {
-    $_SESSION['paginaEnCurso'] = 'inicioPublico';
-    header('Location: ' . $_SERVER['PHP_SELF']);
-    exit;
-}
+// if (!isset($_SESSION['usuarioJRODWESLoginLogoffTema5'])) {
+//     $_SESSION['paginaEnCurso'] = 'inicioPublico';
+//     header('Location: ' . $_SERVER['PHP_SELF']);
+//     exit;
+// }
 
 // ------------------------------------------------------------------
 // NAVEGACION: BOTONES DEL AREA PRIVADA
