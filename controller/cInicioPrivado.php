@@ -29,23 +29,26 @@ if (isset($_REQUEST['btnCerrarSesion'])) {
 }
 // comprueba si el boton entrar detalle fue pulsado
 if (isset($_REQUEST['btnDetalle'])) {
-    // header("Location: ./detalle.php");
-    // exit();
+    $_SESSION['paginaEnCurso'] = 'detalle';
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
 }
 
 // comprueba si el boton editar perfil fue pulsado
 if (isset($_REQUEST['btnEditarPerfil'])) {
-    // header("Location: ./editarPerfil.php");
-    // exit();
+    $_SESSION['paginaEnCurso'] = 'miCuenta';
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
 }
 
 // comprueba si el boton departamentos fue pulsado
 if (isset($_REQUEST['btnDepartamentos'])) {
-    // header("Location: ./mtoDepartamentos.php");
-    // exit();
+    $_SESSION['paginaEnCurso'] = 'wip';
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
 }
 
-$idioma = $_COOKIE['idioma'] ?? 'es/ES'; // Idioma actual, lo usa el layout para marcar la bandera activa
+// $idioma = $_COOKIE['idioma'] ?? 'es/ES'; // Idioma actual, lo usa el layout para marcar la bandera activa
 
 require_once $aVistas['layout'];
 ?>
