@@ -14,8 +14,8 @@ require_once 'config/configAPP.php';
 
 session_start();
 
-// La primera vez se empieza en el inicio público
-if (!isset($_SESSION['paginaEnCurso'])) {
+// La primera vez, o si la página guardada no existe, se empieza en el inicio público
+if (!isset($_SESSION['paginaEnCurso']) || !isset($aControladores[$_SESSION['paginaEnCurso']])) {
     $_SESSION['paginaEnCurso'] = 'inicioPublico';
 }
 

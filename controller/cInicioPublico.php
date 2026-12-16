@@ -38,8 +38,9 @@ if (isset($_REQUEST['btnLogin'])) {
 
 // Comprueba si el boton registrarse fue pulsado
 if (isset($_REQUEST['btnSignIn'])) {
-    // header("Location: ./codigoPHP/registro.php");
-    // exit;
+    $_SESSION['paginaEnCurso'] = 'registro';
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
 }
 
 
