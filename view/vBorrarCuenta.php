@@ -1,4 +1,4 @@
-<!-- Borrar cuenta: pagina pendiente de desarrollar -->
+<!-- Borrar cuenta -->
 <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" name="formulario" class="volver" novalidate>
     <input type="submit" name="btnVolver" id="volver" value="Volver"/>
 </form>

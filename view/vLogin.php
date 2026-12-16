@@ -13,7 +13,7 @@
 
             <br />
 
-            <?php echo !$usuarioEncontrado ? "<span style='color:red;'>Usuario no encontrado, nombre de usuario o contrasena incorrecta</span>" : '' ?>
+            <?php echo isset($usuarioEncontrado) && !$usuarioEncontrado ? "<span style='color:red;'>Usuario no encontrado, nombre de usuario o contrasena incorrecta</span>" : '' ?>
 
             <input type="submit" name="login" id="login" class="btn btn-login" value="Log in" />
             <input type="submit" name="cancelar" id="cancelar" class="btn btn-cancelar" value="Cancelar" />
