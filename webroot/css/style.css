@@ -36,6 +36,20 @@ header {
     height: auto;
 }
 
+.idiomas{
+    width: 300px;
+    display: flex;
+
+}
+
+.idiomas button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+
 header h1 {
     display: inline-block;
     margin: 0 auto;
@@ -414,9 +428,3 @@ footer img:hover {
     transform: translateY(-2px);
 }
 
-.idiomas button {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-}
