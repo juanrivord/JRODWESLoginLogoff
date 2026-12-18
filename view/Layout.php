@@ -45,15 +45,7 @@
     <header id="inicio">
         <h1>Proyecto Login Logoff</h1>
 
-        <!-- Selector de idioma: la bandera del idioma actual se marca con la clase "activo" -->
-        <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" class="idiomas">
-            <button type="submit" name="idioma" value="es/ES" class="<?php echo $idioma === 'es/ES' ? 'activo' : '' ?>"><img src="./webroot/images/ES.png"
-                    alt="imagen bandera españa" /></button>
-            <button type="submit" name="idioma" value="en/GB" class="<?php echo $idioma === 'en/GB' ? 'activo' : '' ?>"><img src="./webroot/images/GB.png"
-                    alt="imagen bandera reino unido" /></button>
-            <button type="submit" name="idioma" value="pt/PT" class="<?php echo $idioma === 'pt/PT' ? 'activo' : '' ?>"><img src="./webroot/images/PT.png"
-                    alt="imagen bandera portugal" /></button>
-        </form>
+        
 
         
 
