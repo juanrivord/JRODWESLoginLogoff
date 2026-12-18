@@ -43,7 +43,7 @@
 
 <body>
     <header id="inicio">
-        <h1>Proyecto Login Logoff Tema 5</h1>
+        <h1>Proyecto Login Logoff</h1>
 
         <!-- Selector de idioma: la bandera del idioma actual se marca con la clase "activo" -->
         <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" class="idiomas">
