@@ -4,7 +4,7 @@ class UsuarioPDO implements UsuarioDB{
     
     // [\Override]
     public static function validarUsuario(string $codUsuario, string $password): string {
-
+        
     }
     
     public static function altaUsuario(){
