@@ -45,10 +45,6 @@
     <header id="inicio">
         <h1>Proyecto Login Logoff</h1>
 
-        
-
-        
-
         <?php require_once $aVistas[$_SESSION['paginaEnCurso']]; // Vista de la pagina que toque ?>
 
     </main>
