@@ -1,4 +1,5 @@
 <!-- Borrar cuenta -->
 <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" name="formulario" class="volver" novalidate>
-    <input type="submit" name="btnVolver" id="volver" value="Volver"/>
+    <input type="submit" name="btnBorrar" id="volver" class="btn btn-cancelar" value="Borrar"/>
+    <input type="submit" name="btnVolver" id="volver" class="btn" value="Volver"/>
 </form>

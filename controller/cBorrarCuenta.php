@@ -16,5 +16,11 @@ if (isset($_REQUEST['btnVolver'])) {
     exit;
 }
 
+if (isset($_REQUEST['btnBorrar'])) {
+    $_SESSION['paginaEnCurso'] = 'inicioPublico';
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
+}
+
 require_once $aVistas['layout'];
 ?>
