@@ -8,35 +8,7 @@
     <link rel="stylesheet" href="./webroot/css/style.css">
     <script src="./webroot/script/script.js" defer></script>
     <style>
-        header form.idiomas {
-            position: relative;
-            background: transparent;
-            width: 50px;
-            left: 90vw;
-
-            button {
-                background: transparent;
-                border: none;
-                padding: 0;
-                cursor: pointer;
-            }
-
-            button img {
-                border: 2px solid transparent;
-                border-radius: 50%;
-                opacity: 0.5;
-                transition: opacity 0.2s, border-color 0.2s;
-            }
-
-            button.activo img {
-                border-color: white;
-                opacity: 1;
-            }
-        }
-
-        form img {
-            max-width: 30px;
-        }
+        
     </style>
 
 </head>
