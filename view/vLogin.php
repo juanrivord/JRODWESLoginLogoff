@@ -1,4 +1,7 @@
 <!-- Formulario de acceso a la aplicacion por inicio de sesion -->
+ <h2>Log - in</h2>
+    </header>
+<main>
 <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="post" name="formulario" novalidate>
 
             <label for="usuario">Usuario:</label>

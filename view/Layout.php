@@ -55,9 +55,7 @@
                     alt="imagen bandera portugal" /></button>
         </form>
 
-        <h2>Inicio Publico</h2>
-    </header>
-    <main>
+        
 
         <?php require_once $aVistas[$_SESSION['paginaEnCurso']]; // Vista de la pagina que toque ?>
 
