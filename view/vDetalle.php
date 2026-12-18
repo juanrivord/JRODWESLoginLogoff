@@ -20,9 +20,7 @@
                     <td style="width: 20%;"><strong><?php echo htmlspecialchars($nombre) // Esto hace que si crea un HTML, no rompa el flujo del HTML actual
                     ?></strong></td>
                     <?php if (is_array($contenido)) { ?>
-                        <td><pre><?php echo htmlspecialchars(print_r($contenido, true)) // Si es un array imprimimos el contenido con print_r
-                        
-                        ?></pre></td>
+                        <td><pre><?php echo htmlspecialchars(print_r($contenido, true)) ?></pre></td>
                     <?php } else { ?>
                         <td><?php echo htmlspecialchars((string)$contenido) // Si solo es texto, se hace un casting a string para poder pasarlo por el HTML
                         ?></td>
