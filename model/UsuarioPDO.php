@@ -3,7 +3,7 @@
 class UsuarioPDO implements UsuarioDB{
     
     // [\Override]
-    public static function validarUsuario(string $codUsuario, string $password):object {
+    public static function validarUsuario(string $codUsuario, string $password): ?object {
 
         $sqlSelect = <<<sql
         SELECT * FROM T01_Usuario
@@ -11,22 +11,23 @@ class UsuarioPDO implements UsuarioDB{
         sql;
 
         $parametros = [
-            ':usuario' => $codUsuario,
+            ':codUsuario' => $codUsuario,
             ':contrasena' => $codUsuario.$password
         ];
 
         $consulta = DBPDO::ejecutarConsulta($sqlSelect, $parametros);
+        $oUsuario = null; // Si no se encuentra el usuario se devuelve null
         $usuarioDB=$consulta->fetchObject();
-        $oFechaHoraActual=new DateTime()->format('Y-m-d H:i:s'); // Le damos formato ya que la DB recibe un string no un objeto tipo fecha
+        $oFechaHoraActual=(new DateTime())->format('Y-m-d H:i:s'); // Le damos formato ya que la DB recibe un string no un objeto tipo fecha
 
         if ($usuarioDB) {
-            $oUsuario = new Usuario($usuarioDB["T01_CodUsuario"],
-                $usuarioDB["T01_Password"],
-                $usuarioDB["T01_DescUsuario"],
-                $usuarioDB["T01_NumConexiones"],
+            $oUsuario = new Usuario($usuarioDB->T01_CodUsuario,
+                $usuarioDB->T01_Password,
+                $usuarioDB->T01_DescUsuario,
+                $usuarioDB->T01_NumConexiones,
                 $oFechaHoraActual,
-                $usuarioDB["T01_FechaHoraUltimaConexion"],
-                $usuarioDB["T01_Perfil"]);
+                $usuarioDB->T01_FechaHoraUltimaConexion,
+                $usuarioDB->T01_Perfil);
         }
 
         return $oUsuario;
@@ -49,14 +50,12 @@ class UsuarioPDO implements UsuarioDB{
         ]);
 
         // Actualizar el objeto Usuario en memoria
-        // La fecha actual que tenía ahora pasa a ser la anterior
-        $oUsuario->setFechaHoraUltimaConexionAnterior($oUsuario->getFechaHoraUltimaConexion());
 
         // Incrementar el número de accesos
         $oUsuario->setNumAccesos($oUsuario->getNumAccesos() + 1);
 
         // Establecer la nueva fecha de conexión (ahora)
-        $oUsuario->setFechaHoraUltimaConexion(new DateTime());
+        $oUsuario->setFechaHoraUltimaConexion((new DateTime())->format('Y-m-d H:i:s'));
 
         return $oUsuario;
     }
@@ -69,7 +68,7 @@ class UsuarioPDO implements UsuarioDB{
         // El perfil por defecto debe ser 'usuario'
         $sql = <<<SQL
             INSERT INTO T01_Usuario (T01_CodUsuario, T01_Password, T01_DescUsuario, T01_Perfil) 
-            VALUES (:usuario, SHA2(:password, 256), :descripcion, 'usuario')
+            VALUES (:usuario, SHA2(:contrasena, 256), :descripcion, 'usuario')
         SQL;
 
         $parametros = [
@@ -122,7 +121,7 @@ class UsuarioPDO implements UsuarioDB{
 
         $sql = "DELETE FROM T01_Usuario WHERE T01_CodUsuario = :codUsuario";
 
-        $parametros = [':codUsuario' => $$oUsuario->getCodUsuario()];
+        $parametros = [':codUsuario' => $oUsuario->getCodUsuario()];
 
         return DBPDO::ejecutarConsulta($sql,$parametros)->rowCount() > 0;
         

@@ -1,5 +1,5 @@
 <?php
 interface DB{
-    public function ejecutarConsulta(string $sentenciaSQL, array $parametros): object;
+    public static function ejecutarConsulta(string $sentenciaSQL, array $parametros): object;
 }
 ?>

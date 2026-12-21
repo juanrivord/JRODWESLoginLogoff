@@ -42,7 +42,7 @@ INSERT INTO T01_Usuario
 ('heraclio', SHA2(CONCAT('heraclio', 'paso'), 256), 'Heraclio Borbujo Moran', NOW(), 1, 'usuario'),
 ('moises', SHA2(CONCAT('moises', 'paso'), 256), 'Moises Alberto Dominguez Cruz', NOW(), 1, 'usuario'),
 ('juanmi', SHA2(CONCAT('juanmi', 'paso'), 256), 'Juan Miguel Dominguez Perdigón', NOW(), 1, 'usuario'),
-('alvaro', SHA2(CONCAT('heraclio', 'paso'), 256), 'Álvaro Calderón Pérez', NOW(), 1, 'usuario'),
-('yolanda', SHA2(CONCAT('heraclio', 'paso'), 256), 'Yolanda Rodríguez Moreno', NOW(), 1, 'usuario'),
-('santiago', SHA2(CONCAT('heraclio', 'paso'), 256), 'Santiago González Vicente', NOW(), 1, 'usuario'),
+('alvaro', SHA2(CONCAT('alvaro', 'paso'), 256), 'Álvaro Calderón Pérez', NOW(), 1, 'usuario'),
+('yolanda', SHA2(CONCAT('yolanda', 'paso'), 256), 'Yolanda Rodríguez Moreno', NOW(), 1, 'usuario'),
+('santiago', SHA2(CONCAT('santiago', 'paso'), 256), 'Santiago González Vicente', NOW(), 1, 'usuario'),
 ('juan', SHA2(CONCAT('juan', 'paso'), 256), 'Juan Rivera Ordoñez', NOW(), 1, 'usuario');

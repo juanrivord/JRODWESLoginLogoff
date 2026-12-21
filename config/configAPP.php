@@ -8,6 +8,11 @@
  * Las rutas son relativas a indexLoginLogoff.php, porque todo se ejecuta desde él.
  */
 
+// Configuracion para ver los errores mientras amor no lo configura ella
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 require_once 'core/231018libreriaValidacion.php';
 require_once 'configDBPDO.php';
 require_once 'model/DB.php';
@@ -15,11 +20,6 @@ require_once 'model/DBPDO.php';
 require_once 'model/Usuario.php';
 require_once 'model/UsuarioDB.php';
 require_once 'model/UsuarioPDO.php';
-
-// Configuracion para ver los errores mientras amor no lo configura ella
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 
 // Zona horaria de la aplicacion: si no es la de Madrid, la establecemos
 if (date_default_timezone_get()!="Europe/Madrid") date_default_timezone_set("Europe/Madrid");
