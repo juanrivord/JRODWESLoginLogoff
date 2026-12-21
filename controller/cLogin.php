@@ -8,7 +8,7 @@
  *
  * @author Juan Rivera Ordóñez
  * @since 11/12/2026
- * @version Última revisión: 16/12/2026
+ * @version Última revisión: 21/12/2026
  */
 require_once 'config/configDBPDO.php'; // Constantes de conexion a la base de datos (HOST, USER, PASSWORD)
 require_once 'core/231018libreriaValidacion.php'; // Libreria de validacion de formularios
@@ -30,9 +30,7 @@ if (isset($_REQUEST['cancelar'])) {
 }
 
 $entradaOK = true; //Variable que nos indica que todo va bien
-
-$oUsuario = null; // Variable para el objeto usuario
-
+$oUsuario = null; // Variable para instanciar el objeto usuario
 $aErrores = [  //Array donde recogemos los mensajes de error
     'nombre' => '', 
     'contrasena'=>''
