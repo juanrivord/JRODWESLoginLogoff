@@ -19,15 +19,15 @@
 // PASSWORD -> contraseña del usuario de la base de datos
 // ------------------------------------------------------------------
 // CONF EXPLOTACION
-define('HOST', "mysql:host=localhost;dbname=DBJRODWESLoginLogoff");
-define('USER', "userJRODWESLoginLogoff");
-define('PASSWORD', "Y1j&!7y3yMscSbxp");
+// define('HOST', "mysql:host=localhost;dbname=DBJRODWESLoginLogoff");
+// define('USER', "userJRODWESLoginLogoff");
+// define('PASSWORD', "Y1j&!7y3yMscSbxp");
 
 // CONF PRODUCCION
-// define('HOST', "mysql:host=daw201.local.ieslossauces.es;dbname=DBJRODWESLoginLogoff");
-// define('SERVER', "daw201.local.ieslossauces.es");
-// define('USER', "userJRODWESLoginLogoff");
-// define('PASSWORD', "paso");
+define('HOST', "mysql:host=daw201.local.ieslossauces.es;dbname=DBJRODWESLoginLogoff");
+define('SERVER', "daw201.local.ieslossauces.es");
+define('USER', "userJRODWESLoginLogoff");
+define('PASSWORD', "paso");
 
 // CONF MAQUINA
 // define('HOST', "mysql:host=10.199.8.97;dbname=DBJRODWESLoginLogoff");
